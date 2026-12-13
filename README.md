@@ -51,6 +51,11 @@ and appendices with the household basket and the 692 products every store sells.
 
 ## Rebuild
 
+The scripts here are the first version. The maintained, generic versions are in the
+[israel-supermarket-benchmark](https://github.com/danielrosehill/Israel-Supermarket-Benchmark) plugin (any city, any branches,
+any Self-Point online store). Use it for new snapshots.
+
+
 ```bash
 uv run python -I scripts/fetch_feeds.py                     # -> data/raw/<today>/
 uv run --with pandas --with pyarrow python -I scripts/build_dataset.py data/raw/<today> [--baladi data/raw/<today>/baladi__catalogue.json]
