@@ -1,0 +1,82 @@
+[
+ {
+  "chain": "shufersal",
+  "store_id": "045",
+  "kind": "pricefull",
+  "file": "PriceFull7290027600007-002-045-20261213-030000.gz",
+  "bytes": 418321,
+  "fetched_at": "2026-12-13T17:26:55+00:00"
+ },
+ {
+  "chain": "shufersal",
+  "store_id": "045",
+  "kind": "promofull",
+  "file": "PromoFull7290027600007-002-045-20261213-030000.gz",
+  "bytes": 165260,
+  "fetched_at": "2026-12-13T17:26:56+00:00"
+ },
+ {
+  "chain": "rami-levy",
+  "store_id": "001",
+  "kind": "pricefull",
+  "file": "PriceFull7290058140886-001-001-20261213-121500.gz",
+  "bytes": 995713,
+  "fetched_at": "2026-12-13T17:26:58+00:00"
+ },
+ {
+  "chain": "rami-levy",
+  "store_id": "001",
+  "kind": "promofull",
+  "file": "PromoFull7290058140886-001-001-20261213-121608.gz",
+  "bytes": 356933,
+  "fetched_at": "2026-12-13T17:26:58+00:00"
+ },
+ {
+  "chain": "carrefour",
+  "store_id": "128",
+  "kind": "pricefull",
+  "file": "PriceFull7290055700007-001-128-20261213-051001.gz",
+  "bytes": 823187,
+  "fetched_at": "2026-12-13T17:26:58+00:00"
+ },
+ {
+  "chain": "carrefour",
+  "store_id": "128",
+  "kind": "promofull",
+  "file": "PromoFull7290055700007-001-128-20261213-051054.gz",
+  "bytes": 253270,
+  "fetched_at": "2026-12-13T17:26:58+00:00"
+ },
+ {
+  "chain": "osher-ad",
+  "store_id": "026",
+  "kind": "pricefull",
+  "file": "PriceFull7290103152017-001-026-20261213-140502.gz",
+  "bytes": 526659,
+  "fetched_at": "2026-12-13T17:27:00+00:00"
+ },
+ {
+  "chain": "osher-ad",
+  "store_id": "026",
+  "kind": "promofull",
+  "file": "PromoFull7290103152017-001-026-20261213-140526.gz",
+  "bytes": 104818,
+  "fetched_at": "2026-12-13T17:27:00+00:00"
+ },
+ {
+  "chain": "yochananof",
+  "store_id": "020",
+  "kind": "pricefull",
+  "file": "PriceFull7290803800003-000-020-20261213-004033.gz",
+  "bytes": 540846,
+  "fetched_at": "2026-12-13T17:27:01+00:00"
+ },
+ {
+  "chain": "yochananof",
+  "store_id": "020",
+  "kind": "promofull",
+  "file": "PromoFull7290803800003-000-020-20261213-004033.gz",
+  "bytes": 106807,
+  "fetched_at": "2026-12-13T17:27:02+00:00"
+ }
+]

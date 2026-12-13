@@ -1,0 +1,10 @@
+{
+  "_note": "Talpiot (Jerusalem) branches. Store IDs read from each chain's own Stores feed on 2026-12-13.",
+  "stores": [
+    {"chain": "shufersal",  "chain_id": "7290027600007", "platform": "shufersal", "store_id": "045", "store_id_int": 45, "name": "Shufersal Deal Talpiot", "address": "Pierre Koenig 35, Jerusalem"},
+    {"chain": "rami-levy",  "chain_id": "7290058140886", "platform": "cerberus", "cerberus_user": "RamiLevi",  "store_id": "001", "name": "Rami Levy Talpiot", "address": "HaOman 15, Jerusalem"},
+    {"chain": "carrefour",  "chain_id": "7290055700007", "platform": "carrefour", "store_id": "128", "name": "Carrefour Hyper Talpiot", "address": "HaOman 14, Jerusalem"},
+    {"chain": "osher-ad",   "chain_id": "7290103152017", "platform": "cerberus", "cerberus_user": "osherad",   "store_id": "026", "name": "Osher Ad Talpiot", "address": "Pierre Koenig 26 (Hadar Mall), Jerusalem"},
+    {"chain": "yochananof", "chain_id": "7290803800003", "platform": "cerberus", "cerberus_user": "yohananof", "store_id": "020", "name": "Yochananof Talpiot", "address": "HaOman, Jerusalem"}
+  ]
+}
