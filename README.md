@@ -6,6 +6,7 @@ publish under the Promotion of Competition in the Food Sector Law (2014). Built 
 comparison and for researchers looking at price dispersion, identical pricing and competition in
 Israel's food retail market.
 
+- **Explorer (HF Space):** https://huggingface.co/spaces/danielrosehill/Jerusalem-Supermarket-Prices (source in `space/`; deploy with `hf upload danielrosehill/Jerusalem-Supermarket-Prices space . --repo-type space`)
 - **Dataset (Parquet + CSV):** https://huggingface.co/datasets/danielrosehill/Jerusalem-Supermarket-Prices-1226
 - **Snapshot date:** 2026-12-13 (feed files timestamped 00:40 to 19:11 Israel time, see `data/raw/2026-12-13/manifest.json`)
 
