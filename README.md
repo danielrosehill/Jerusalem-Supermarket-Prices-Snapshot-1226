@@ -42,6 +42,12 @@ catalogue is marked. Unmarked does not mean non-kosher. 2,051 Baladi products ha
 because the detail endpoint rate-limited (HTTP 429) and the crawl stopped. Baladi sale prices
 (`branch.salePrice`) appear on only 227 products, so its promotions may be under-captured.
 
+## Report
+
+[`report/Jerusalem-Supermarket-Prices-2026-12-13.pdf`](report/Jerusalem-Supermarket-Prices-2026-12-13.pdf) (21 pages): newsletter-style summary, charts, findings, tips, method,
+and appendices with the household basket and the 692 products every store sells. Rebuild with `report/build_report.py`
+(see its docstring; it needs the basket results from the benchmark repo).
+
 ## Rebuild
 
 ```bash
