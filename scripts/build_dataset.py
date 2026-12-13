@@ -92,8 +92,47 @@ def parse_promos(path, store, date):
     return pd.DataFrame(rows)
 
 
+BALADI_UNIT = {"gram": ("kg", 0.001), "kilogram": ("kg", 1), "ml": ("l", 0.001), "liter": ("l", 1), "ltr": ("l", 1),
+               "oz": ("kg", 0.0283495), "lb": ("kg", 0.453592), "fl oz": ("l", 0.0295735),
+               "item": ("unit", 1), "ct": ("unit", 1), "pc": ("unit", 1), "pk": ("unit", 1), "pack": ("unit", 1), "meter": ("m", 1)}
+
+
+def parse_baladi(path, date):
+    """Baladi storefront catalogue (Self-Point retailer 1291, branch 1733), from scripts/baladi_crawl.js.
+    Not a Price Transparency Law feed: source = 'storefront'. Weighable items are priced per kg."""
+    recs = json.loads(Path(path).read_text())["products"]
+    rows = []
+    for r in recs:
+        code = r.get("barcode") or ""
+        unit, f = BALADI_UNIT.get((r.get("unit") or "").lower(), (None, None))
+        w = r.get("weight") or 0
+        price = r.get("regular_price") or np.nan
+        if r.get("is_weighable"):
+            unit, ppu = "kg", price
+        else:
+            ppu = price / (w * f) if (f and w) else np.nan
+        sale = r.get("sale_price")
+        tags = r.get("tags") or []; sup = r.get("supervisions") or []
+        rows.append({
+            "snapshot_date": date, "chain": "baladi", "chain_id": "", "sub_chain_id": "", "store_id": "1733",
+            "item_code": code, "is_comparable_barcode": comparable(code), "item_name": r.get("name_he") or "",
+            "manufacturer": r.get("brand_he") or r.get("brand_en") or "", "manufacture_country": "|".join(r.get("origin") or []),
+            "is_weighted": bool(r.get("is_weighable")), "quantity": w, "unit_qty": r.get("unit") or "", "unit_of_measure": "",
+            "qty_in_package": r.get("number_of_items"), "allow_discount": True, "price": price,
+            "feed_unit_of_measure_price": np.nan, "std_unit": unit, "price_per_std_unit": ppu, "price_update_time": "",
+            "promo_unit_price": sale if (sale and sale < price) else np.nan, "promo_min_qty": 1 if (sale and sale < price) else np.nan,
+            "promo_id": "storefront_sale" if (sale and sale < price) else np.nan,
+            "source": "storefront", "name_en": r.get("name_en"), "baladi_product_id": r.get("id"),
+            "kosher_tag": "Kosher" in tags, "kosher_supervisions": "|".join(sup),
+            "is_kosher_indicated": ("Kosher" in tags) or bool(sup), "is_out_of_stock": r.get("is_out_of_stock"),
+            "baladi_tags": "|".join(tags),
+        })
+    return pd.DataFrame(rows)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("raw"); ap.add_argument("--out")
+    ap.add_argument("--baladi", help="path to baladi__catalogue.json (storefront crawl, scripts/baladi_crawl.js); omitted from the public build")
     a = ap.parse_args(); raw = Path(a.raw); date = raw.name
     out = Path(a.out or ROOT / "data/processed" / date); out.mkdir(parents=True, exist_ok=True)
     stores = {s["chain"]: s for s in json.loads((ROOT / "config/stores.json").read_text())["stores"]}
@@ -102,6 +141,7 @@ def main():
         chain, kind, _ = f.name.split("__", 2)
         (P if kind == "pricefull" else R).append((parse_prices if kind == "pricefull" else parse_promos)(f, stores[chain], date))
     prices = pd.concat(P, ignore_index=True); promos = pd.concat(R, ignore_index=True)
+    prices["source"] = "price_transparency_feed"
 
     # Effective single-basket price: best open-to-all, non-coupon promo valid on the snapshot date,
     # per unit = DiscountedPrice / MinQty, kept only if it undercuts the shelf price.
@@ -114,6 +154,8 @@ def main():
     prices = prices.merge(best, on=["chain", "item_code"], how="left")
     bad = prices.promo_unit_price >= prices.price
     prices.loc[bad, ["promo_unit_price", "promo_min_qty", "promo_id"]] = np.nan
+    if a.baladi:
+        prices = pd.concat([prices, parse_baladi(a.baladi, date)], ignore_index=True)
     prices["effective_price"] = prices.promo_unit_price.fillna(prices.price)
 
     # Cross-chain comparison on comparable, non-weighted barcodes (same SKU = same pack size).
